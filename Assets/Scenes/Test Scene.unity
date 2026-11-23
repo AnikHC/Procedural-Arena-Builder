@@ -741,12 +741,15 @@ MonoBehaviour:
   floorTileMap: {fileID: 742829938}
   floorTile: {fileID: 11400000, guid: 6252bc0d271806c429538348e788dbd6, type: 2}
   wallTileMap: {fileID: 545746792}
+  wallsInBetween: {fileID: 11400000, guid: eaff2be17f4521f4bac95fe459f54051, type: 2}
   straightUpDown_Left: {fileID: 11400000, guid: 3b1a88dfcbb259743af6b997f89a22e4, type: 2}
   straightUpDown_Right: {fileID: 11400000, guid: 3873ec47e67fb684ca9d1d13a75847a2, type: 2}
   straightLeftRight_Up: {fileID: 11400000, guid: eaff2be17f4521f4bac95fe459f54051, type: 2}
   straightLeftRight_Down: {fileID: 11400000, guid: 79defa59a5f221648a6998e0ae1f7749, type: 2}
   downRightCorner: {fileID: 11400000, guid: e4f8c0b9d545d434ca40370715c77f84, type: 2}
   downLeftCorner: {fileID: 11400000, guid: 2da82ef2f04cb2442a51670f15276703, type: 2}
+  upRightCorner: {fileID: 11400000, guid: 3873ec47e67fb684ca9d1d13a75847a2, type: 2}
+  upLeftCorner: {fileID: 11400000, guid: 3b1a88dfcbb259743af6b997f89a22e4, type: 2}
   bentLeft: {fileID: 11400000, guid: 7a270a9bc99b78941ad788a89ec4558a, type: 2}
   bentRight: {fileID: 11400000, guid: cc825e972aa5df0498ef564678edf802, type: 2}
 --- !u!4 &79216117
@@ -5442,10 +5445,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -12600,19 +12603,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolManagerScript
   floorCount: 0
+  wallsInBetween: []
   straightUpDown_Left: []
   straightUpDown_Right: []
   straightLeftRight_Up: []
   straightLeftRight_Down: []
   downRightCorner: []
   downLeftCorner: []
+  upRightCorner: []
+  upLeftCorner: []
   bentLeft: []
   bentRight: []
-  folderName: First
   savedFileLocation: C:\Users\Anik HC\Desktop\Game Dev\Dev Builds\Procedural Generator
     DB1\Dungeons\First Build.json
   savingDungeonData: {fileID: 1755429170}
   loadSavedDungeonData: {fileID: 1755429172}
+  tilemapVisualizer: {fileID: 79216116}
 --- !u!114 &1755429172
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12628,14 +12634,17 @@ MonoBehaviour:
   floorTileMap: {fileID: 742829938}
   floorTile: {fileID: 11400000, guid: 6252bc0d271806c429538348e788dbd6, type: 2}
   wallTileMap: {fileID: 545746792}
-  savedFileLocation: C:\Users\Anik HC\Desktop\Game Dev\Dev Builds\Procedural Generator
-    DB2\Dungeons\First Build.json
+  savedFileLocation: C:\Users\Anik HC\Desktop\Game Dev\Unity Projects\Procedural
+    Dungeon Generator\Dungeons\Anik.json
+  wallsInBetween: {fileID: 11400000, guid: eaff2be17f4521f4bac95fe459f54051, type: 2}
   straightUpDown_Left: {fileID: 11400000, guid: 3b1a88dfcbb259743af6b997f89a22e4, type: 2}
   straightUpDown_Right: {fileID: 11400000, guid: 3873ec47e67fb684ca9d1d13a75847a2, type: 2}
   straightLeftRight_Up: {fileID: 11400000, guid: eaff2be17f4521f4bac95fe459f54051, type: 2}
   straightLeftRight_Down: {fileID: 11400000, guid: 79defa59a5f221648a6998e0ae1f7749, type: 2}
   downRightCorner: {fileID: 11400000, guid: e4f8c0b9d545d434ca40370715c77f84, type: 2}
   downLeftCorner: {fileID: 11400000, guid: 2da82ef2f04cb2442a51670f15276703, type: 2}
+  upRightCorner: {fileID: 11400000, guid: 3873ec47e67fb684ca9d1d13a75847a2, type: 2}
+  upLeftCorner: {fileID: 11400000, guid: 3b1a88dfcbb259743af6b997f89a22e4, type: 2}
   bentLeft: {fileID: 11400000, guid: 7a270a9bc99b78941ad788a89ec4558a, type: 2}
   bentRight: {fileID: 11400000, guid: cc825e972aa5df0498ef564678edf802, type: 2}
 --- !u!1 &1762568416

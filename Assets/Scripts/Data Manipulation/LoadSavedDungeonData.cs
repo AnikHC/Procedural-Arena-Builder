@@ -5,12 +5,15 @@ using UnityEngine.Tilemaps;
 public class DungeonDatas
 {
     public List<Vector2Int> floorPositions;
+    public List<Vector2Int> wallsInBetween;
     public List<Vector2Int> straightUpDown_Left;
     public List<Vector2Int>straightUpDown_Right;
     public List<Vector2Int> straightLeftRight_Up;
     public List<Vector2Int> straightLeftRight_Down;
     public List<Vector2Int> downRightCorner;
     public List<Vector2Int> downLeftCorner;
+    public List<Vector2Int> upRightCorner;
+    public List<Vector2Int> upLeftCorner;
     public List<Vector2Int> bentLeft;
     public List<Vector2Int> bentRight;
 }
@@ -23,7 +26,8 @@ public class LoadSavedDungeonData : MonoBehaviour
     [SerializeField] private TileBase floorTile;
     [SerializeField] private Tilemap wallTileMap;
     [TextArea(3,5)] public string savedFileLocation;
-    public TileBase straightUpDown_Left, straightUpDown_Right, straightLeftRight_Up, straightLeftRight_Down, downRightCorner, downLeftCorner, bentLeft, bentRight;
+    public TileBase wallsInBetween, straightUpDown_Left, straightUpDown_Right, straightLeftRight_Up, straightLeftRight_Down, 
+    downRightCorner, downLeftCorner, upRightCorner, upLeftCorner, bentLeft, bentRight;
     public void GenerateFloorTiles(IEnumerable <Vector2Int> floorPositions)
     {
         PaintTiles(floorPositions,floorTileMap,floorTile);
@@ -53,18 +57,21 @@ public class LoadSavedDungeonData : MonoBehaviour
         string json = File.ReadAllText(savedFileLocation);
 
         dungeonDatas = JsonUtility.FromJson<DungeonDatas>(json);
-        Debug.Log(dungeonDatas.floorPositions.Count+" "+dungeonDatas.straightUpDown_Left.Count+" "+
+        Debug.Log(dungeonDatas.floorPositions.Count+" "+dungeonDatas.straightUpDown_Left.Count+" "+dungeonDatas.wallsInBetween.Count+" "+
             dungeonDatas.straightUpDown_Right.Count+" "+dungeonDatas.straightLeftRight_Up.Count+" "+
             dungeonDatas.straightLeftRight_Down.Count+" "+dungeonDatas.downLeftCorner.Count+" "+dungeonDatas.downRightCorner.Count+" "+
             dungeonDatas.bentLeft.Count+" "+dungeonDatas.bentRight.Count);   
 
         GenerateFloorTiles(dungeonDatas.floorPositions);
+        PaintWallTile(dungeonDatas.wallsInBetween,wallsInBetween);
         PaintWallTile(dungeonDatas.straightUpDown_Left,straightUpDown_Left);
         PaintWallTile(dungeonDatas.straightUpDown_Right,straightUpDown_Right);
         PaintWallTile(dungeonDatas.straightLeftRight_Up,straightLeftRight_Up);
         PaintWallTile(dungeonDatas.straightLeftRight_Down,straightLeftRight_Down);
         PaintWallTile(dungeonDatas.downLeftCorner,downLeftCorner);
         PaintWallTile(dungeonDatas.downRightCorner,downRightCorner);
+        PaintWallTile(dungeonDatas.upLeftCorner,upLeftCorner);
+        PaintWallTile(dungeonDatas.upRightCorner,upRightCorner);
         PaintWallTile(dungeonDatas.bentLeft,bentLeft);
         PaintWallTile(dungeonDatas.bentRight,bentRight);
     }

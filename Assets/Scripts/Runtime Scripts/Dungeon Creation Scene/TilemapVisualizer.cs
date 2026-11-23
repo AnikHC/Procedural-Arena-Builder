@@ -8,9 +8,10 @@ using UnityEngine.Tilemaps;
 public class TilemapVisualizer : MonoBehaviour
 {
     [SerializeField] private Tilemap floorTileMap;
-    [SerializeField] private TileBase floorTile;
+    public TileBase floorTile;
     [SerializeField] private Tilemap wallTileMap;
-    public TileBase straightUpDown_Left, straightUpDown_Right, straightLeftRight_Up, straightLeftRight_Down, downRightCorner, downLeftCorner, bentLeft, bentRight;
+    public TileBase wallsInBetween,straightUpDown_Left, straightUpDown_Right, straightLeftRight_Up, 
+        straightLeftRight_Down, downRightCorner, downLeftCorner, upRightCorner, upLeftCorner, bentLeft, bentRight;
 
     public void GenerateFloorTiles(IEnumerable <Vector2Int> floorPositions)
     {

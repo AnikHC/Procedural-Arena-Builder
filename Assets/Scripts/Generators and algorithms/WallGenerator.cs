@@ -17,8 +17,8 @@ public static class WallGenerator
             //Walls in between
             if (CheckFloorNeighbourCount(floorPositions, wallPosition) >= 3 || CheckFloorNeighbourCount(basicWallPositions, wallPosition) >= 3)
             { 
-                tilemapVisualizer.PaintWallTile(wallPosition,tilemapVisualizer.straightLeftRight_Up);
-                ToolManagerScript.instance.straightLeftRight_Up.Add(wallPosition);
+                tilemapVisualizer.PaintWallTile(wallPosition,tilemapVisualizer.wallsInBetween);
+                ToolManagerScript.instance.wallsInBetween.Add(wallPosition);
             }
 
             //corner 1
@@ -31,11 +31,11 @@ public static class WallGenerator
 
             //corner 2
             else if(basicWallPositions.Contains(wallPosition+Vector2Int.left)&&basicWallPositions.Contains(wallPosition+Vector2Int.down)){
-                tilemapVisualizer.PaintWallTile(wallPosition,tilemapVisualizer.straightUpDown_Right);
-                ToolManagerScript.instance.straightUpDown_Right.Add(wallPosition);}
+                tilemapVisualizer.PaintWallTile(wallPosition,tilemapVisualizer.upRightCorner);
+                ToolManagerScript.instance.upRightCorner.Add(wallPosition);}
             else if(basicWallPositions.Contains(wallPosition+Vector2Int.right)&&basicWallPositions.Contains(wallPosition+Vector2Int.down)){
-                tilemapVisualizer.PaintWallTile(wallPosition,tilemapVisualizer.straightUpDown_Left);
-                ToolManagerScript.instance.straightUpDown_Left.Add(wallPosition);}
+                tilemapVisualizer.PaintWallTile(wallPosition,tilemapVisualizer.upLeftCorner);
+                ToolManagerScript.instance.upLeftCorner.Add(wallPosition);}
             
             //straight Walls
             else if(floorPositions.Contains(wallPosition+Vector2Int.up)){
