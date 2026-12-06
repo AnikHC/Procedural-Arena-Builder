@@ -1,10 +1,8 @@
-using System;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.UI;
 using DG.Tweening;
+using UnityEngine.SceneManagement;
 
 public class ButtonManagerScript : MonoBehaviour
 {
@@ -51,8 +49,8 @@ public class ButtonManagerScript : MonoBehaviour
     public Button copyToClipboard;
     public Button closeButton;
 
-    [Header("Quit Settings")]
-    public Button quitButton;
+    [Header("Back Button")]
+    public Button goBackButton;
 
     [Header("Refferences")]
     [SerializeField] private SimpleRandomWalkDungeonGenerator simpleRandomWalkDungeonGenerator;
@@ -97,7 +95,7 @@ public class ButtonManagerScript : MonoBehaviour
         minimizeBSP.onClick.AddListener(()=>BSPMenuVisibility = HideSideMenus(BSPMenu,BSPMenuVisibility));
         minimizeSRW.onClick.AddListener(()=>SRWMenuVisibility = HideSideMenus(SRWMenu,SRWMenuVisibility));
         minimizeGeneration.onClick.AddListener(()=>generationMenuVisibility = HideUpMenus(generationMenu,generationMenuVisibility));
-        quitButton.onClick.AddListener(QuitTool);
+        goBackButton.onClick.AddListener(GoBackToSelection);
     }
 
 
@@ -120,7 +118,7 @@ public class ButtonManagerScript : MonoBehaviour
         minimizeBSP.onClick.RemoveAllListeners();
         minimizeSRW.onClick.RemoveAllListeners();
         minimizeGeneration.onClick.RemoveAllListeners();
-        quitButton.onClick.RemoveAllListeners();
+        goBackButton.onClick.RemoveAllListeners();
     }
 
     private void Awake()
@@ -273,5 +271,10 @@ public class ButtonManagerScript : MonoBehaviour
             button.image.sprite = boolFalseImage;
         } 
         return statement;
+    }
+
+    private void GoBackToSelection()
+    {
+        SceneManager.LoadScene("PNG Select Scene");
     }
 }

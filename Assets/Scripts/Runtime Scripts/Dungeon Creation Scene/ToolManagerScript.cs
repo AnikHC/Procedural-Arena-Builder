@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 [ExecuteAlways]
@@ -24,6 +23,8 @@ public class ToolManagerScript : MonoBehaviour
     [SerializeField]private SavingDungeonData savingDungeonData;
     [SerializeField]private LoadSavedDungeonData loadSavedDungeonData;
     [SerializeField]private TilemapVisualizer tilemapVisualizer;
+    [SerializeField] private new Camera camera;
+    [SerializeField] private GameObject trialPanel;
 
 
     void Awake()
@@ -41,8 +42,6 @@ public class ToolManagerScript : MonoBehaviour
         if (ScenePersistentScript.instance != null)
         {
             TileBaseData tileBaseData = ScenePersistentScript.instance.tileBaseData;
-            Debug.Log(ScenePersistentScript.instance.tileBaseData);
-            Debug.Log(tileBaseData.floorTile);
             tilemapVisualizer.floorTile = tileBaseData.floorTile;
             tilemapVisualizer.straightUpDown_Left = tileBaseData.UpDown_Left;
             tilemapVisualizer.straightUpDown_Right = tileBaseData.UpDown_Right;
@@ -55,7 +54,13 @@ public class ToolManagerScript : MonoBehaviour
             tilemapVisualizer.bentLeft = tileBaseData.bentLeftCorner;
             tilemapVisualizer.bentRight = tileBaseData.bentRightCorner;
             tilemapVisualizer.wallsInBetween = tileBaseData.middleWall;
+            camera.backgroundColor = ScenePersistentScript.instance.bGColor;
         }
+    }
+
+    void Update()
+    {
+        if(Input.GetKeyDown(KeyCode.Mouse0) && trialPanel.activeSelf) trialPanel.SetActive(false);
     }
 
     public void ClearContainers()

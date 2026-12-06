@@ -24,6 +24,7 @@ public class ScenePersistentScript : MonoBehaviour
 {
     public static ScenePersistentScript instance;
     public TileBaseData tileBaseData;
+    public Color bGColor;
     void Awake()
     {
         if (instance != null && instance != this)
@@ -32,6 +33,7 @@ public class ScenePersistentScript : MonoBehaviour
             return;
         }
         instance = this;
+        Debug.Log("Awake");
         DontDestroyOnLoad(this);
     }
 }
