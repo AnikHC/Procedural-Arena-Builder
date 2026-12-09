@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+[System.Serializable]
 public class DungeonDatas
 {
     public List<Vector2Int> floorPositions;
@@ -22,12 +23,26 @@ public class LoadSavedDungeonData : MonoBehaviour
     DungeonDatas dungeonDatas = new();
 
     #region FloorGeneration
+    [Header("Game Object Refferences.")]
     [SerializeField] private Tilemap floorTileMap;
     [SerializeField] private TileBase floorTile;
     [SerializeField] private Tilemap wallTileMap;
-    [TextArea(3,5)] public string savedFileLocation;
-    public TileBase wallsInBetween, straightUpDown_Left, straightUpDown_Right, straightLeftRight_Up, straightLeftRight_Down, 
-    downRightCorner, downLeftCorner, upRightCorner, upLeftCorner, bentLeft, bentRight;
+
+    [Header("Saved File Refference")]
+    [SerializeField] public TextAsset savedDungeonFile;
+
+    [Header("Tile Refferences")]
+    public TileBase wallsInBetween;
+    public TileBase straightUpDown_Left;
+    public TileBase straightUpDown_Right;
+    public TileBase straightLeftRight_Up;
+    public TileBase straightLeftRight_Down; 
+    public TileBase downRightCorner;
+    public TileBase downLeftCorner;
+    public TileBase upRightCorner;
+    public TileBase upLeftCorner;
+    public TileBase bentLeft;
+    public TileBase bentRight;
     public void GenerateFloorTiles(IEnumerable <Vector2Int> floorPositions)
     {
         PaintTiles(floorPositions,floorTileMap,floorTile);
@@ -54,9 +69,9 @@ public class LoadSavedDungeonData : MonoBehaviour
 
     public void LoadData()
     {
-        string json = File.ReadAllText(savedFileLocation);
+        //string json = File.ReadAllText(savedFileLocation);
 
-        dungeonDatas = JsonUtility.FromJson<DungeonDatas>(json);
+        dungeonDatas = JsonUtility.FromJson<DungeonDatas>(savedDungeonFile.text);
         Debug.Log(dungeonDatas.floorPositions.Count+" "+dungeonDatas.straightUpDown_Left.Count+" "+dungeonDatas.wallsInBetween.Count+" "+
             dungeonDatas.straightUpDown_Right.Count+" "+dungeonDatas.straightLeftRight_Up.Count+" "+
             dungeonDatas.straightLeftRight_Down.Count+" "+dungeonDatas.downLeftCorner.Count+" "+dungeonDatas.downRightCorner.Count+" "+

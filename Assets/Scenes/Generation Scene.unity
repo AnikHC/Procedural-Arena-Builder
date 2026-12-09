@@ -15003,8 +15003,7 @@ MonoBehaviour:
   floorTileMap: {fileID: 742829938}
   floorTile: {fileID: 11400000, guid: 6252bc0d271806c429538348e788dbd6, type: 2}
   wallTileMap: {fileID: 545746792}
-  savedFileLocation: C:\Users\Anik HC\Desktop\Game Dev\Unity Projects\Procedural
-    Dungeon Generator\Dungeons\Anik.json
+  savedDungeonFile: {fileID: 4900000, guid: d099aa8aa3ea41e4b857eb658e000bfb, type: 3}
   wallsInBetween: {fileID: 11400000, guid: eaff2be17f4521f4bac95fe459f54051, type: 2}
   straightUpDown_Left: {fileID: 11400000, guid: 3b1a88dfcbb259743af6b997f89a22e4, type: 2}
   straightUpDown_Right: {fileID: 11400000, guid: 3873ec47e67fb684ca9d1d13a75847a2, type: 2}
